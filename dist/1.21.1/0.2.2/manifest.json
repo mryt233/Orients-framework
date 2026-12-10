@@ -1,0 +1,24 @@
+{
+  "author": "mryt233",
+  "runtime_version": "0.2.2",
+  "api_version": "0.1.0-pre",
+  "protocol_version": 1,
+  "mc_version": "1.21.1",
+  "immutable": true,
+  "artifacts": {
+    "fabric": {
+      "filename": "orient_framework-fabric-0.2.2.jar",
+      "mapping": "intermediary",
+      "sha256": "3fdf57340c7a6d8ba6e0cca91b87865f4f96c10a0e058b01e604597727e7619d",
+      "size_bytes": 149629,
+      "source": "mod/build/libs/lastest/per/1.21.1/0.4.1-beta/orients_hotpot_chronicles-1.21.1-fabric-0.4.1-beta.jar!/META-INF/jars/orient_framework-fabric-0.2.2.jar"
+    },
+    "neoforge": {
+      "filename": "orient_framework-neoforge-0.2.2.jar",
+      "mapping": "official",
+      "sha256": "bd87d5a97baf585291ddfca8874d1a332b0d643d62798d5a9884329a7125d8bf",
+      "size_bytes": 158016,
+      "source": "mod/build/libs/lastest/per/1.21.1/0.4.1-beta/orients_hotpot_chronicles-1.21.1-neoforge-0.4.1-beta.jar!/META-INF/jars/orient_framework-neoforge-0.2.2.jar"
+    }
+  }
+}

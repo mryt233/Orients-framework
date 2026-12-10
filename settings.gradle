@@ -1,0 +1,13 @@
+// 作者：mryt233
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.architectury.dev/' }
+        maven { url = 'https://maven.neoforged.net/releases/' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'orient-framework'
+include 'pure', 'loader', 'game', 'client', 'fabric', 'neoforge'

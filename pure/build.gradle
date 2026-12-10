@@ -1,0 +1,8 @@
+// 作者：mryt233
+plugins { id 'java-library' }
+
+dependencies {
+    // 游戏运行时已有 Gson；纯逻辑单测独立加载同版本。
+    compileOnly 'com.google.code.gson:gson:2.10.1'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+}

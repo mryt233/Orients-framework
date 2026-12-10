@@ -1,0 +1,26 @@
+{
+  "author": "mryt233",
+  "mc_version": "1.21.1",
+  "runtime_version": "0.2.4",
+  "api_version": "0.1.0-pre",
+  "protocol_version": 1,
+  "immutable": true,
+  "kind": "promoted",
+  "artifacts": {
+    "fabric": {
+      "filename": "orient_framework-fabric-0.2.4.jar",
+      "mapping": "intermediary",
+      "sha256": "94414d5b09a05e9831bd03ea88de6a64488ea57b37ef3bd3224cec42bd2a6855",
+      "size_bytes": 192402,
+      "source": "fabric/build/libs/orient_framework-fabric-0.2.4.jar"
+    },
+    "neoforge": {
+      "filename": "orient_framework-neoforge-0.2.4.jar",
+      "mapping": "official",
+      "sha256": "e5eaa9916fe1dbb13f62919865667167fdcc8bb9497d246d5b08eab0e0f00926",
+      "size_bytes": 197724,
+      "source": "neoforge/build/libs/orient_framework-neoforge-0.2.4.jar"
+    }
+  },
+  "approval_sha256": "e277f0a74ebc0486f2f252a113a47c05fef27c35f79c1b3b60c86110912e42b4"
+}

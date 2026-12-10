@@ -1,0 +1,25 @@
+// 作者：mryt233
+plugins { id 'dev.architectury.loom' version '1.10.455' }
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation project(':pure')
+}
+
+// mryt233 改：复现旧打包对语言 JSON 的压紧，只处理生成资源，不改源码或字符串词法。
+tasks.named('processResources', ProcessResources) {
+    doLast {
+        fileTree(destinationDir) { include 'assets/orient_framework/lang/*.json' }.each { file ->
+            String source = file.getText('UTF-8')
+            if (!(new groovy.json.JsonSlurper().parseText(source) instanceof Map)) {
+                throw new GradleException("语言文件不是 JSON 对象：${file.name}")
+            }
+            String compact = source.replaceAll(/"(?:\\.|[^"\\])*"|[ \t\r\n]+/) { String token ->
+                token.startsWith('"') ? token : ''
+            }
+            file.setText(compact, 'UTF-8')
+        }
+    }
+}

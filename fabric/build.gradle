@@ -1,0 +1,27 @@
+// 作者：mryt233
+plugins { id 'dev.architectury.loom' version '1.10.455' }
+
+// 四层由同一套开发映射编译；合入普通 JAR 之后只重映射一次。
+def layers = [project(':pure'), project(':loader'), project(':game'), project(':client')]
+def outputs = layers.collect { it.sourceSets.main.output }
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    implementation files(outputs)
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property 'runtimeVersion', project.version
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') { expand runtimeVersion: project.version }
+}
+
+tasks.named('jar') {
+    from(outputs)
+    from(rootProject.file('LICENSE'))
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+
+tasks.named('remapJar') { archiveBaseName = 'orient_framework-fabric' }

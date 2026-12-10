@@ -1,0 +1,48 @@
+// 作者：mryt233
+import org.gradle.api.tasks.bundling.AbstractArchiveTask
+
+// mryt233 改：运行时版本与包元数据均取自同一个 Java 常量。
+def versionSource = providers.fileContents(layout.projectDirectory.file(
+    'loader/src/main/java/cn/blockforge/orient/framework/loader/ApiVersion.java')).asText.get()
+def runtime = versionSource =~ /(?m)^\s*public static final String RUNTIME = "([^"]+)";/
+if (!runtime.find()) throw new GradleException('无法读取 ApiVersion.RUNTIME')
+version = runtime.group(1)
+if (runtime.find()) throw new GradleException('ApiVersion.RUNTIME 重复声明')
+
+subprojects {
+    apply plugin: 'java'
+    version = rootProject.version
+    group = 'cn.blockforge.orient'
+
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.architectury.dev/' }
+        maven { url = 'https://maven.neoforged.net/releases/' }
+        mavenCentral()
+    }
+
+    java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 21
+        options.encoding = 'UTF-8'
+    }
+    tasks.withType(AbstractArchiveTask).configureEach {
+        preserveFileTimestamps = false
+        reproducibleFileOrder = true
+    }
+
+    // mryt233 改：六层及平台子工程使用同一套测试依赖，客户端数学也走 JUnit 5。
+    dependencies {
+        testImplementation platform("org.junit:junit-bom:${rootProject.junit_bom_version}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    tasks.named('test') { useJUnitPlatform() }
+}
+
+// mryt233 改：根测试入口与制品构建使用同一批子任务，不维护两份测试清单。
+tasks.register('test') {
+    group = 'verification'
+    description = '运行所有子工程的 JUnit 5 测试。'
+    dependsOn(subprojects.collect { "${it.path}:test" })
+}

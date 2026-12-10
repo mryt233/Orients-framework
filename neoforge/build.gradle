@@ -1,0 +1,25 @@
+// 作者：mryt233
+plugins { id 'net.neoforged.moddev' version '2.0.148' }
+
+def layers = [project(':pure'), project(':loader'), project(':game'), project(':client')]
+def outputs = layers.collect { it.sourceSets.main.output }
+neoForge { version = project.neoforge_version }
+dependencies { implementation files(outputs) }
+
+sourceSets.test {
+    compileClasspath += sourceSets.main.compileClasspath
+    runtimeClasspath += sourceSets.main.runtimeClasspath
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property 'runtimeVersion', project.version
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/neoforge.mods.toml') { expand runtimeVersion: project.version }
+}
+
+tasks.named('jar') {
+    archiveBaseName = 'orient_framework-neoforge'
+    from(outputs)
+    from(rootProject.file('LICENSE'))
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}

@@ -1,0 +1,25 @@
+# 作者：mryt233
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="orient_framework"
+version="${runtimeVersion}"
+displayName="Orient Framework Runtime"
+authors="mryt233"
+description="Shared runtime for Orient content mods."
+
+[[dependencies.orient_framework]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.orient_framework]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,15 @@
+# 作者：mryt233
+.gradle/
+build/
+run/
+run-*/
+.idea/
+*.iml
+__pycache__/
+*.pyc
+
+# mryt233 改：运行日志与晋升制品留在本地
+logs/
+*.log
+*.log.gz
+dist/**/*.jar
